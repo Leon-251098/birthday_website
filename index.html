@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      overflow: hidden;
+    }
+
+    .cover-image {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      background-color: black;
+    }
+
+    .button-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      text-align: center;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.5em;
+      background-color: #ff1493;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .slideshow {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      background-color: black;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: black;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    #emojiRain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .emoji {
+      position: absolute;
+      top: -50px;
+      font-size: 2em;
+      animation: fall linear infinite;
+      color: white;
+    }
+
+    @keyframes fall {
+      0% { top: -50px; opacity: 1; }
+      100% { top: 100vh; opacity: 0; }
+    }
+
+    #credits {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 1.5em;
+      text-align: center;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    #creditsText {
+      position: absolute;
+      bottom: -100%;
+      width: 100%;
+      animation: scrollCredits 90s linear forwards;
+    }
+
+    @keyframes scrollCredits {
+      0% { bottom: -100%; }
+      100% { bottom: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" src="bgMusic.mp3" loop style="display: none;"></audio>
+
+  <div id="emojiRain"></div>
+
+  <img src="cover.jpg.jpg" alt="Birthday Cover" class="cover-image">
+
+  <div class="button-container">
+    <button onclick="startSlideshow()">Click Me 💖</button>
+  </div>
+
+  <div class="slideshow" id="slideshow">
+    <img src="slide1.jpg" class="slide active">
+    <img src="slide2.jpg" class="slide">
+    <img src="slide3.jpg" class="slide">
+    <img src="slide4.jpg" class="slide">
+    <img src="slide5.jpg" class="slide">
+    <img src="slide6.jpg" class="slide">
+    <img src="slide7.jpg" class="slide">
+    <img src="slide8.jpg" class="slide">
+    <img src="slide9.jpg" class="slide">
+    <img src="slide10.jpg" class="slide">
+    <img src="slide11.jpg" class="slide">
+    <img src="slide12.jpg" class="slide">
+  </div>
+
+  <div id="credits">
+    <div id="creditsText">
+      <p>Directed by Rofhiwa Leon Mushidzhi</p>
+      <p>Starring: Hulisani Vision Ramagalela 💖</p>
+      <p>Music: The Night We Met</p>
+      <p>Special Thanks: God, Love, and Grace</p>
+      <p>Happy Birthday, My Queen! 🥰 am so excited to celebrate this day with you!!❤‍🔥
+                I love you more than words can express, and I look forward to making more beautiful memories with you.🔥
+               
+                I Love you, Hulisani!!🥵
+            </p>
+            <p>With all my love, and I am proud to dedicate this website to you on this special day.
+        Happy Birthday, My Sweetheart🔥! and I want you know that I love you and there is no other special women in my life other than you❣ and my mother❣!
+        therefore I want to celebrate you today and always🫶🏿.  
+            </p>
+            <p>Today the world was graced with you,  
+A soul so rare, a heart so true.  
+Your smile outshines the morning sun,  
+Your laugh — the melody I run.
+
+</p>
+      <p>
+Each year you bloom with deeper grace,  
+Your birthday marks the day love grew,  
+Because the world received you too.
+</p>
+      <p>
+I thank the stars for every year,  
+That I get to hold you near.  
+Your touch, your voice, your gentle eyes,  
+Are all my dreams beneath the skies.
+</p>
+     
+
+      <p>
+Happy birthday, my sweetest flame,  
+My queen, my joy, my sacred name.
+</p>
+      <p>From: Leon </p>
+    </div>
+  </div>
+
+  <script>
+    function startSlideshow() {
+      document.querySelector('.cover-image').style.display = 'none';
+      document.querySelector('.button-container').style.display = 'none';
+      document.getElementById('slideshow').style.display = 'block';
+
+      const music = document.getElementById('bgMusic');
+      music.style.display = 'block';
+      music.volume = 1.0;
+      music.play().catch(() => {
+        alert("Click the play button to start music — your browser blocked autoplay.");
+      });
+
+      startEmojiRain();
+
+      let slides = document.querySelectorAll('.slide');
+      let current = 0;
+
+      const interval = setInterval(() => {
+        slides[current].classList.remove('active');
+        current++;
+        if (current < slides.length) {
+          slides[current].classList.add('active');
+        } else {
+          clearInterval(interval);
+          setTimeout(showCredits, 0); // Show credits after 1 second
+        }
+      }, 3000);
+    }
+
+    function showCredits() {
+      document.getElementById('slideshow').style.display = 'none';
+      document.getElementById('credits').style.display = 'block';
+    }
+
+    function startEmojiRain() {
+      const container = document.getElementById('emojiRain');
+      const emojis = ['🎂', 'My Queen❤‍🔥','❣','❤‍🔥','Happy birthday Hulisani!!🫶🏿','🔥','I love you!!','My Sweetheart🔥','🫶🏿','🥰','from LEON','🥵','🫦','❤','🎈', '🎉', '🥳'];
+      setInterval(() => {
+        const emoji = document.createElement('div');
+        emoji.className = 'emoji';
+        emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        emoji.style.fontSize = (Math.random() * 1.5 + 1.5) + 'em';
+        container.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 10000);
+      }, 800);
+    }
+  </script>
+</body>
+</html>
+
